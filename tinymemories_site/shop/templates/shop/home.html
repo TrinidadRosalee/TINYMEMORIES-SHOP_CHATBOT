@@ -1,0 +1,190 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TinyMemories Shop</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        /* CHATBOT CSS */
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        .chat-fab {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #ff5a5f;
+            color: #fff;
+            font-size: 36px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .chat-window {
+            width: 300px;
+            max-height: 400px;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        .chat-window.hidden {
+            display: none;
+        }
+        .chat-header {
+            background: #ff5a5f;
+            color: #fff;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .chat-box {
+            flex: 1;
+            padding: 10px;
+            overflow-y: auto;
+        }
+        .message {
+            margin-bottom: 10px;
+            padding: 5px 10px;
+            border-radius: 6px;
+            max-width: 80%;
+        }
+        .user-message {
+            background: #e1ffc7;
+            align-self: flex-end;
+        }
+        .bot-message {
+            background: #f1f0f0;
+            align-self: flex-start;
+        }
+        .chat-input-form {
+            display: flex;
+            border-top: 1px solid #ccc;
+        }
+        .chat-input-form input {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            outline: none;
+        }
+        .chat-input-form button {
+            padding: 0 12px;
+            border: none;
+            background: #ff5a5f;
+            color: #fff;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <div class="container">
+        <a href="#" class="logo">TinyMemories Shop</a>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Catalog</a>
+            <a href="#">Contact</a>
+        </nav>
+        <div class="header-icons">
+            <span>&#128269;</span>
+            <span>&#128100;</span>
+            <span>&#128722;</span>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="hero" style="background-image: url('{% static 'images/hero-bg.png' %}');">
+        <h1>TinyMemories Shop</h1>
+        <a href="#" class="btn">Shop all</a>
+    </section>
+
+    <section class="product-section container">
+        <h2>PHOTO PRINTS</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="{% static 'images/print-2r.jpg' %}" alt="2R Mini Print">
+                <h3>2R Mini Print</h3>
+                <p>₱15.00</p>
+            </div>
+            <div class="product-card">
+                <img src="{% static 'images/print-4r.jpg' %}" alt="4R Standard Print">
+                <h3>4R Standard Print</h3>
+                <p>₱20.00</p>
+            </div>
+            <div class="product-card">
+                <img src="{% static 'images/print-5r.webp' %}" alt="5R Medium Print">
+                <h3>5R Medium Print</h3>
+                <p>₱35.00</p>
+            </div>
+            <div class="product-card">
+                <img src="{% static 'images/print-8r.jpg' %}" alt="8R Large Print">
+                <h3>8R Large Print</h3>
+                <p>₱60.00</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="product-section container">
+        <h2>KEYCHAINS</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="{% static 'images/keychain-heart.webp' %}" alt="Heart-Shaped Keychain">
+                <h3>Heart-Shaped Keychain</h3>
+                <p>₱30.00</p>
+            </div>
+            <div class="product-card">
+                <img src="{% static 'images/keychain-circle.jpg' %}" alt="Circle Keychain">
+                <h3>Circle Keychain</h3>
+                <p>₱30.00</p>
+            </div>
+            <div class="product-card">
+                <img src="{% static 'images/keychain-square.jpg' %}" alt="Square Keychain">
+                <h3>Square Keychain</h3>
+                <p>₱30.00</p>
+            </div>
+            <div class="product-card">
+                <img src="{% static 'images/keychain-rectangle.webp' %}" alt="Rectangle Keychain">
+                <h3>Rectangle Keychain</h3>
+                <p>₱30.00</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- CHATBOT WIDGET -->
+<div class="chat-widget">
+    <button id="chat-toggle-button" class="chat-fab">+</button>
+
+    <div id="chat-window" class="chat-window hidden">
+        <div class="chat-header">
+            TinyMemories Assistant
+        </div>
+        <div id="chat-box" class="chat-box">
+            <div class="message bot-message">
+                Hello! I'm the TinyMemories AI assistant. Ask me about our products!
+            </div>
+        </div>
+        <form id="chat-form" class="chat-input-form">
+            {% csrf_token %}
+            <input type="text" id="user-input" placeholder="Type a message..." required>
+            <button type="submit">&#10148;</button>
+        </form>
+    </div>
+</div>
+
+<!-- Link JS -->
+<script src="{% static 'main.js' %}"></script>
+</body>
+</html>
